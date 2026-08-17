@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_construction_document_log_tree" model="ir.ui.view">
+        <field name="name">construction.archive.document.log.tree</field>
+        <field name="model">construction.archive.document</field>
+        <field name="arch" type="xml">
+            <tree string="سجل متابعة المستندات (Log)" create="false" delete="false">
+                <field name="name" string="كود المستند"/>
+                <field name="doc_description" string="موضوع المستند (بيتكلم عن ايه)"/>
+                <field name="actual_received_date" string="تاريخ الاستلام الفعلي"/>
+                <field name="sender_receiver_party" string="الجهة المرسلة/المستلمة"/>
+                <field name="upload_date" string="تاريخ الرفع الإلكتروني"/>
+                <field name="user_id" string="الموظف المسؤول"/>
+                <field name="is_delayed" string="حالة الأرشفة التوقيتية"/>
+                
+                <searchpanel>
+                    <field name="folder_id" icon="fa-folder" enable_counters="1" string="حسب المجلد والقسم"/>
+                    <field name="doc_type_id" icon="fa-tags" enable_counters="1" string="حسب النوع اليدوي"/>
+                </searchpanel>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_construction_document_log" model="ir.actions.act_window">
+        <field name="name">سجل متابعة المستندات (Log)</field>
+        <field name="res_model">construction.archive.document</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_archive_log_cat" name="شاشات الرقابة والمتابعة" parent="menu_construction_explorer_root" sequence="30"/>
+    <menuitem id="menu_archive_log_action" name="سجل متابعة المستندات (Log)" parent="menu_archive_log_cat" action="action_construction_document_log" sequence="31"/>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_construction_document_explorer_kanban" model="ir.ui.view">
+        <field name="name">construction.archive.document.explorer.kanban</field>
+        <field name="model">construction.archive.document</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" create="true">
+                <field name="name"/>
+                <field name="file_name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record" style="width: 150px; height: 130px; text-align: center; border: 1px solid #ccd; padding: 10px; margin: 5px;">
+                            <div class="o_kanban_image" style="font-size: 42px; color: #3498db; margin-bottom: 5px;">📄</div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title" style="display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+                <searchpanel>
+                    <field name="folder_id" icon="fa-folder" enable_counters="1" string="شجرة تصفح المجلدات"/>
+                </searchpanel>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_construction_document_explorer_tree" model="ir.ui.view">
+        <field name="name">construction.archive.document.explorer.tree</field>
+        <field name="model">construction.archive.document</field>
+        <field name="arch" type="xml">
+            <tree string="مستندات الأرشيف">
+                <field name="name" string="كود المستند التلقائي"/>
+                <field name="file_name" string="اسم الملف الأصلي"/>
+                <field name="upload_date" string="تاريخ الرفع"/>
+                <field name="user_id" string="الموظف المسؤول"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_project_documents_explorer" model="ir.actions.act_window">
+        <field name="name">تصفح مستندات المشروعات</field>
+        <field name="res_model">construction.archive.document</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="domain">[('folder_id.folder_type', '=', 'project')]</field>
+    </record>
+
+    <record id="action_company_documents_explorer" model="ir.actions.act_window">
+        <field name="name">تصفح مستندات الشركة العام</field>
+        <field name="res_model">construction.archive.document</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="domain">[('folder_id.folder_type', '=', 'company')]</field>
+    </record>
+
+    <!-- شاشة الإدخال اليدوي لأنواع المستندات الجيدة المضافة -->
+    <record id="view_construction_document_type_tree" model="ir.ui.view">
+        <field name="name">construction.document.type.tree</field>
+        <field name="model">construction.document.type</field>
+        <field name="arch" type="xml">
+            <tree string="أنواع المستندات" editable="bottom">
+                <field name="name" string="نوع المستند"/>
+                <field name="code" string="كود الاختصار التلقائي"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_construction_document_type" model="ir.actions.act_window">
+        <field name="name">إعدادات أنواع المستندات (يدوي)</field>
+        <field name="res_model">construction.document.type</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_construction_explorer_root" name="الأرشيف الإلكتروني المطوّر" web_icon="construction_explorer_archive,static/description/icon.png"/>
+    <menuitem id="menu_project_explorer_cat" name="أرشيف المشروعات" parent="menu_construction_explorer_root" sequence="10"/>
+    <menuitem id="menu_project_explorer_action" name="مستندات المشروعات (Explorer)" parent="menu_project_explorer_cat" action="action_project_documents_explorer" sequence="11"/>
+    
+    <menuitem id="menu_company_explorer_cat" name="أرشيف وثائق الشركة" parent="menu_construction_explorer_root" sequence="20"/>
+    <menuitem id="menu_company_explorer_action" name="مستندات الشركة (Explorer)" parent="menu_company_explorer_cat" action="action_company_documents_explorer" sequence="21"/>
+
+    <menuitem id="menu_archive_config_cat" name="الإعدادات والتهيئة" parent="menu_construction_explorer_root" sequence="40" groups="group_archive_manager"/>
+    <menuitem id="menu_archive_config_action" name="إعدادات أنواع المستندات" parent="menu_archive_config_cat" action="action_construction_document_type" sequence="41"/>
+</odoo>

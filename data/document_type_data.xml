@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- إنشاء التصنيفات الرئيسية الستة -->
+        <record id="cat_financial" model="construction.document.category">
+            <field name="name">المستندات المالية والتعاقدية</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="cat_admin" model="construction.document.category">
+            <field name="name">المراسلات والإداريات</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="cat_drawings" model="construction.document.category">
+            <field name="name">اللوحات والرسومات الهندسية</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="cat_technical" model="construction.document.category">
+            <field name="name">التقارير الفنية واختبارات التربة</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="cat_site" model="construction.document.category">
+            <field name="name">إدارة الموقع والمخازن</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="cat_handover" model="construction.document.category">
+            <field name="name">محاضر التسليم ومذكرات التجاوز</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- حقن الـ 47 نوع وتوزيعها على التصنيفات -->
+        <!-- مجموعة المالية والتعاقدية -->
+        <record id="t_1" model="construction.document.type"><field name="name">مستخلصات</field><field name="code">MST</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_4" model="construction.document.type"><field name="name">التسويات</field><field name="code">TSW</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_5" model="construction.document.type"><field name="name">العهد</field><field name="code">OHD</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_7" model="construction.document.type"><field name="name">المشتريات</field><field name="code">PRC</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_11" model="construction.document.type"><field name="name">عقد العملية</field><field name="code">CNT</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_12" model="construction.document.type"><field name="name">المقايسة المسعرة</field><field name="code">BOQ</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_24" model="construction.document.type"><field name="name">أولوية العطاء</field><field name="code">BID</field><field name="category_id" ref="cat_financial"/></record>
+        <record id="t_46" model="construction.document.type"><field name="name">تعهد بعدم المطالبة بأي فروق أسعار</field><field name="code">UND</field><field name="category_id" ref="cat_financial"/></record>
+
+        <!-- مجموعة المراسلات والإداريات -->
+        <record id="t_2" model="construction.document.type"><field name="name">خطابات واردة</field><field name="code">LTR-IN</field><field name="category_id" ref="cat_admin"/></record>
+        <record id="t_3" model="construction.document.type"><field name="name">خطابات صادرة</field><field name="code">LTR-OUT</field><field name="category_id" ref="cat_admin"/></record>
+        <record id="t_9" model="construction.document.type"><field name="name">أمر الإسناد</field><field name="code">AWD</field><field name="category_id" ref="cat_admin"/></record>
+        <record id="t_47" model="construction.document.type"><field name="name">رخصة المشروع مع خطاب إدارة الترخيص</field><field name="code">LIC</field><field name="category_id" ref="cat_admin"/></record>
+
+        <!-- مجموعة اللوحات والرسومات -->
+        <record id="t_14" model="construction.document.type"><field name="name">الرسومات المعمارية المعتمدة</field><field name="code">ARC</field><field name="category_id" ref="cat_drawings"/></record>
+        <record id="t_17" model="construction.document.type"><field name="name">لوح التندر المعتمدة</field><field name="code">TND</field><field name="category_id" ref="cat_drawings"/></record>
+        <record id="t_23" model="construction.document.type"><field name="name">لوحات الصرف والتغذية المعتمدة</field><field name="code">PLM</field><field name="category_id" ref="cat_drawings"/></record>
+        <record id="t_25" model="construction.document.type"><field name="name">لوحات الموقع العام معتمدة</field><field name="code">SIT</field><field name="category_id" ref="cat_drawings"/></record>
+        <record id="t_37" model="construction.document.type"><field name="name">لوحات المطابقة على الطبيعة As Built</field><field name="code">ASB</field><field name="category_id" ref="cat_drawings"/></record>
+
+        <!-- مجموعة التقارير الفنية والتربة -->
+        <record id="t_15" model="construction.document.type"><field name="name">تقرير الجسات</field><field name="code">SOIL</field><field name="category_id" ref="cat_technical"/></record>
+        <record id="t_16" model="construction.document.type"><field name="name">صورة كراسة الشروط والمواصفات الفنية</field><field name="code">SPC</field><field name="category_id" ref="cat_technical"/></record>
+        <record id="t_18" model="construction.document.type"><field name="name">تقرير معاينة قاع الحفر</field><field name="code">DIG-REP</field><field name="category_id" ref="cat_technical"/></record>
+        <record id="t_19" model="construction.document.type"><field name="name">اختبار الدمك لقاع الحفر</field><field name="code">DIG-TST</field><field name="category_id" ref="cat_technical"/></record>
+        <record id="t_20" model="construction.document.type"><field name="name">الدمك لطبقات الإحلال إن وجد</field><field name="code">REP-TST</field><field name="category_id" ref="cat_technical"/></record>
+        <record id="t_21" model="construction.document.type"><field name="name">صلاحية ناتج الحفر للردم</field><field name="code">FILL</field><field name="category_id" ref="cat_technical"/></record>
+
+        <!-- مجموعة إدارة الموقع والمخازن -->
+        <record id="t_6" model="construction.document.type"><field name="name">المخازن</field><field name="code">STR</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_8" model="construction.document.type"><field name="name">صور الموقع</field><field name="code">IMG</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_10" model="construction.document.type"><field name="name">محضر استلام الموقع</field><field name="code">REC-SIT</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_22" model="construction.document.type"><field name="name">بونات نقل المخلفات للمقالب</field><field name="code">WST</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_26" model="construction.document.type"><field name="name">دفتر الحصر المعتمد</field><field name="code">HSR</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_31" model="construction.document.type"><field name="name">ريكويستات تسليم الأعمال</field><field name="code">REQ</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_32" model="construction.document.type"><field name="name">تقارير تكسير المكعبات</field><field name="code">BRK</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_33" model="construction.document.type"><field name="name">محضر اعتماد العينات</field><field name="code">SMP</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_34" model="construction.document.type"><field name="name">مصادر المهمات</field><field name="code">SRC</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_35" model="construction.document.type"><field name="name">اختبارات المواد</field><field name="code">TST</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_36" model="construction.document.type"><field name="name">بونات أوزان الكريتال</field><field name="code">CRT</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_38" model="construction.document.type"><field name="name">برنامج زمني معتمد</field><field name="code">SCH</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_39" model="construction.document.type"><field name="name">برنامج زمني معدل إن وجد</field><field name="code">SCH-MOD</field><field name="category_id" ref="cat_site"/></record>
+        <record id="t_40" model="construction.document.type"><field name="name">موافقة مد المدة والتقاوي إن وجدت</field><field name="code">EXT</field><field name="category_id" ref="cat_site"/></record>
+
+        <!-- مجموعة محاضر التسليم والتجاوز -->
+        <record id="t_27" model="construction.document.type"><field name="name">مذكرات التجاوز في حدود ٢٥٪</field><field name="code">OVR25</field><field name="category_id" ref="cat_handover"/></record>
+        <record id="t_28" model="construction.document.type"><field name="name">مذكرات التجاوز أكبر من ٢٥٪</field><field name="code">OVRGT</field><field name="category_id" ref="cat_handover"/></record>
+        <record id="t_29" model="construction.document.type"><field name="name">مذكرات التجاوز الزمني لأقل من ٥٠</field><field name="code">TIM50</field><field name="category_id" ref="cat_handover"/></record>
+        <record id="t_30" model="construction.document.type"><field name="name">مذكرات البنود التي لم تنفذ</field><field name="code">UNEX</field><field name="category_id" ref="cat_handover"/></record>
+        <record id="t_41" model="construction.document.type"><field name="name">محضر التسليم الابتدائي</field><field name="code">DLV-PRI</field><field name="category_id" ref="cat_handover"/></record>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_archive_manager_project,Project Manager Project Full,model_construction_project_archive,group_archive_manager,1,1,1,1
+access_archive_manager_folder,Project Manager Folder Full,model_construction_folder,group_archive_manager,1,1,1,1
+access_archive_manager_doc,Project Manager Doc Full,model_construction_archive_document,group_archive_manager,1,1,1,1
+access_archive_manager_type,Project Manager Type Full,model_construction_document_type,group_archive_manager,1,1,1,1
+access_tech_office_project,Tech Office Project Read,model_construction_project_archive,group_technical_office,1,0,0,0
+access_tech_office_folder,Tech Office Folder Read,model_construction_folder,group_technical_office,1,0,0,0
+access_tech_office_doc,Tech Office Doc Access,model_construction_archive_document,group_technical_office,1,1,1,0
+access_tech_office_type,Tech Office Type Read,model_construction_document_type,group_technical_office,1,0,0,0
+access_site_execution_project,Site Execution Project Read,model_construction_project_archive,group_site_execution,1,0,0,0
+access_site_execution_folder,Site Execution Folder Read,model_construction_folder,group_site_execution,1,0,0,0
+access_site_execution_doc,Site Execution Doc Access,model_construction_archive_document,group_site_execution,1,1,1,0
+access_site_execution_type,Site Execution Type Read,model_construction_document_type,group_site_execution,1,0,0,0
